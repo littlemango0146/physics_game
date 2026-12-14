@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平拋運動實驗室 · 猴子接球</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172e49;font:16px/1.55 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;--blue:#195bc6;--teal:#007b73;--red:#c34421;--line:#dfe7ef}
+main{width:min(96%,1320px);margin:auto;padding:17px 0 32px}header,.row,.spread,nav,.player,.timeline,.levels{display:flex;align-items:center;gap:10px}.spread,header{justify-content:space-between}header{margin-bottom:16px}h1,h2,p{margin:0}h1{display:flex;align-items:center;gap:10px;font-size:clamp(21px,2vw,27px);letter-spacing:1px}h2{font-size:21px;line-height:1.45}p{margin-top:9px}button,select{cursor:pointer;border:none;color:#294560;background:#edf2f8;border-radius:11px;min-height:44px;font:inherit;font-weight:650;padding:8px 14px;touch-action:manipulation}button:active{transform:translateY(1px)}@media(hover:hover){button:hover,summary:hover{filter:brightness(.94)}}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #5b9eff;outline-offset:2px}
+nav{background:#e5ebf3;border-radius:14px;padding:4px;gap:3px}nav button{background:transparent;padding:8px 19px}nav button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 2px 6px #213c6120}nav b{font-size:13px;margin-right:8px;opacity:.72}
+#full{background:white;border:1px solid var(--line);font-size:15px}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,29%,374px);gap:17px;align-items:start}
+section,aside{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 24px #35476b08;overflow:hidden}aside{padding:21px}section{display:flex;flex-direction:column}
+#scene{display:block;width:100%;height:auto;max-height:calc(100dvh - 258px);min-height:310px}#stage{background:linear-gradient(#c0e8ff,#effaf9 78%,#d1ebd6);position:relative}#stage.lab{background:white}
+.player{padding:14px 16px;border-top:1px solid var(--line)}.timeline{flex:1;min-width:120px}.primary{color:white;background:var(--blue)}#play{min-width:96px}#clock{white-space:nowrap;min-width:59px;font-weight:700;text-align:right}#rate{background:white;border:1px solid var(--line);padding:5px;font-size:15px}
+input{cursor:pointer;accent-color:var(--blue)}input[type=range]{width:100%;min-width:0;margin:0;height:30px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);padding:13px 0;text-align:center;border-top:1px solid var(--line)}#stats>div+div{border-left:1px solid var(--line)}#stats span{font-size:15px;font-weight:600}#stats strong{display:block;font-size:clamp(21px,2vw,27px);line-height:1.35}.blue{color:var(--blue)}.green{color:var(--teal)}.orange{color:var(--red)}
+.kicker{font-size:14px;font-weight:750;color:var(--blue);margin-bottom:7px;letter-spacing:1px}.note{font-size:14px;color:#51667d}.pair{display:flex;gap:7px;margin:12px 0}.pair button{flex:1;font-size:15px;padding:7px 4px}.pair button[aria-pressed=true]{background:#e9f2ff;color:#154eaa;box-shadow:inset 0 0 0 2px #3775d6}
+fieldset{border:0;padding:0;margin:17px 0 0;min-width:0}legend{padding:0;font-weight:700}.callout{border-radius:13px;background:#eff5ff;color:#27476b;padding:13px 14px;margin:14px 0 0;line-height:1.65}.callout strong{color:#174f9c}.next{width:100%;margin-top:14px}.rule{margin:17px 0;border-top:1px solid var(--line)}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}summary{cursor:pointer;font-weight:650;color:#335373}label.spread{font-weight:650;margin-top:12px}.opt{display:flex;align-items:center;gap:8px;min-height:39px}.opt input{width:18px;height:18px;margin:0}.math{font-size:17px;background:#f3f7fb;padding:12px;border-radius:12px;margin:10px 0;line-height:1.85}table{width:100%;font-size:15px;text-align:right;border-collapse:collapse;margin:8px 0}th,td{padding:4px 7px;border-bottom:1px solid #e8edf5}th{font-weight:600}td:first-child,th:first-child{text-align:left}tr:last-child td{background:#eff6ff}footer{margin:12px 3px;color:#5a6c81;font-size:14px}body.expanded main{max-width:none}body.expanded #scene{max-height:calc(100dvh - 250px)}[hidden]{display:none!important}
+@media(max-width:1060px){nav button{padding:8px 10px}.player{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:7px;padding:10px}.timeline{grid-row:1;grid-column:1/-1}aside{padding:16px}#scene{min-height:0}nav b{display:none}.layout{gap:12px}}
+@media(max-width:900px){main{max-width:760px;padding-top:10px}header{flex-wrap:wrap;gap:9px;margin-bottom:10px}nav{width:100%;order:3}nav button{flex:1;padding:6px 1px;min-height:40px}.layout{grid-template-columns:1fr}#scene,body.expanded #scene{max-height:none}#stats{padding:8px 0}#stats span{font-size:14px}#stats strong{font-size:19px}#full{min-height:38px;padding:6px 10px}.pair{margin:8px 0}.rule{margin:12px 0}fieldset{margin-top:12px}#play{min-width:0}.player button{padding:6px 3px}.player{padding:7px 10px 10px;gap:5px}h2{font-size:19px}aside{padding:15px}.kicker{display:none}section,aside{border-radius:15px}}
+@media(max-width:450px){body{font-size:15px}#stats span{font-size:12px}#stats strong{font-size:17px}#rate{font-size:13px}#stats div{min-width:0}.player button{font-size:14px}}
+@media(orientation:landscape) and (max-height:520px){header{margin-bottom:6px;flex-wrap:nowrap}nav{width:auto;order:0}nav button{padding:5px 8px;white-space:nowrap}h1{font-size:17px}h1 svg{display:none}.layout{grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr)}main{max-width:none}#scene,body.expanded #scene{max-height:65vh}#stats{order:3}.player{display:flex;flex-wrap:wrap}#rate{display:none}.player button{padding:4px 7px}#rate{display:block;min-height:36px;font-size:13px}}
+</style></head>
+<body><main>
+<header><h1><svg width="40" height="33" viewBox="0 0 40 33" aria-hidden="true"><path d="M3 5Q28 5 35 30" fill="none" stroke="#2267cf" stroke-width="3.5" stroke-dasharray="3 7" stroke-linecap="round"/><circle cx="23" cy="12" r="7" fill="#ff742e" stroke="white" stroke-width="2"/></svg>平拋運動實驗室</h1>
+<nav aria-label="教學環節"><button data-mode="0"><b>01</b>猴子接球</button><button data-mode="1"><b>02</b>雙球對照</button><button data-mode="2"><b>03</b>運動分解</button></nav>
+<button id="full">⛶ 全屏投影</button></header>
+<div class="layout"><section aria-label="實驗動畫">
+<div id="stage"><svg id="scene" viewBox="0 0 900 510" role="img" aria-label="平拋運動與豎直下落的同步實驗">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c0e8ff"/><stop offset=".78" stop-color="#effaf9"/><stop offset="1" stop-color="#d1ebd6"/></linearGradient>
+<linearGradient id="hill" x2="0" y2="1"><stop stop-color="#96d7c6"/><stop offset="1" stop-color="#6fbaa5"/></linearGradient>
+<radialGradient id="ball" cx=".28" cy=".2" r=".83"><stop stop-color="#ffce74"/><stop offset=".5" stop-color="#ff792f"/><stop offset="1" stop-color="#dc4518"/></radialGradient>
+<radialGradient id="drop" cx=".3" cy=".2" r=".85"><stop stop-color="#84ebdf"/><stop offset=".6" stop-color="#13a596"/><stop offset="1" stop-color="#047567"/></radialGradient>
+<g id="cloud" fill="white" opacity=".72"><path d="M0 0q1-22 27-21c4-37 60-46 72-7q33-7 37 28Z"/></g>
+<g id="leaf"><path d="M0 0Q-25-37-68-22Q-42 14 0 0" fill="#368c68"/><path d="M0 0L-50-19" stroke="#267856" stroke-width="2"/></g>
+<g id="bush"><circle r="35" fill="#57ab7a"/><circle cx="40" cy="8" r="31" fill="#46966f"/><circle cx="-35" cy="10" r="26" fill="#6bbe84"/></g>
+<g id="monkey" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 17c49 46 79-19 52-28c-20-6-25 16-9 16" stroke="#804524" stroke-width="11" fill="none"/>
+<g fill="none" stroke="#743f26" stroke-width="13"><path d="M43 14Q32 17 31 39M59 13Q73 21 70 36"/><path id="arm" d="M65-10Q84-24 79-57"/></g>
+<g fill="#f3b879" stroke="#733f26" stroke-width="3"><ellipse cx="27" cy="40" rx="10" ry="6"/><ellipse cx="67" cy="38" rx="10" ry="6"/><circle id="hand" cx="79" cy="-57" r="8"/></g>
+<ellipse cx="52" cy="3" rx="22" ry="27" fill="#995329" stroke="#71381f" stroke-width="3"/><ellipse cx="49" cy="7" rx="14" ry="18" fill="#ffcd88"/>
+<path d="M38-9Q30-4 14 4" stroke="#844522" stroke-width="13" fill="none"/>
+<g stroke="#743f26" stroke-width="3"><circle cx="13" cy="-33" r="12" fill="#edab77"/><circle cx="71" cy="-33" r="12" fill="#edab77"/>
+<path d="M12-33Q8-58 36-63L30-70Q44-70 49-64C78-61 86-17 55-10Q14-3 12-33Z" fill="#97512c"/></g>
+<path d="M19-32C10-48 30-60 39-48C53-61 70-45 60-31C68-8 12-6 19-32Z" fill="#ffda9d"/>
+<g fill="#35291e"><ellipse cx="29" cy="-36" rx="3.6" ry="5"/><ellipse cx="48" cy="-36" rx="3.6" ry="5"/><ellipse cx="38" cy="-29" rx="3" ry="1.8"/></g>
+<path d="M31-24q7 8 15 0" fill="none" stroke="#683821" stroke-width="2.5"/>
+<path d="M-17 4Q-4 24 16 11L19-2Q9 4-17 4" fill="#ffe1a3" stroke="#7f4729" stroke-width="3"/>
+<circle cx="0" cy="0" r="4" fill="#08786d" stroke="white" stroke-width="2"/>
+</g>
+<g id="forest"><rect width="900" height="510" fill="url(#sky)"/>
+<circle cx="575" cy="78" r="44" fill="#ffefae"/><use href="#cloud" transform="translate(440 94) scale(1.15)"/><use href="#cloud" transform="translate(202 60) scale(.8)"/><use href="#cloud" transform="translate(68 252) scale(1.35)"/>
+<path fill="#bbe0db" d="M0 380L180 274Q203 260 219 276L371 367L588 238Q615 221 641 240L900 356V510H0"/>
+<path fill="url(#hill)" d="M0 292Q245 414 397 350T900 340V510H0"/>
+<path d="M0 420Q231 364 492 413T900 374V510H0" fill="#75ba73"/>
+<path d="M811 476Q868 367 842 147L815 0H900V475Z" fill="#945b39"/><path d="M855 458Q890 262 850 14" stroke="#78442c" stroke-width="14" fill="none"/>
+<path d="M877 170Q845 74 752 63L663 49Q649 39 670 36L791 40Q848 39 878 91" fill="#a16b41" stroke="#804a2c" stroke-width="4"/>
+<use href="#leaf" transform="translate(713 47) rotate(22)"/><use href="#leaf" transform="translate(683 45) rotate(-35) scale(.8)"/>
+<use href="#bush" transform="translate(868 8) scale(1.9)"/><use href="#bush" transform="translate(767 -18) scale(1.2)"/>
+<use href="#bush" transform="translate(816 448) scale(1.5)"/><use href="#bush" transform="translate(632 465) scale(.7)"/><use href="#bush" transform="translate(240 463)"/><use href="#bush" transform="translate(0 440) scale(2)"/>
+<path d="M0 462H900V510H0" fill="#98d476"/><path d="M0 463H900" stroke="#4d9e59" stroke-width="5"/>
+<path d="M0 140H150L112 200L101 320L53 463H0" fill="#9f775e"/><path d="M0 159L91 184L74 233L31 274L48 324L10 434H0" fill="#b98f70"/>
+<path d="M0 135H153V149L103 159L58 151L0 155" fill="#579653"/><path d="M0 132H150" stroke="#91d361" stroke-width="12"/>
+<use href="#leaf" transform="translate(0 127) scale(-1 1) rotate(27)"/><use href="#leaf" transform="translate(0 118) scale(-.9 .9) rotate(-10)"/>
+</g></defs>
+<g id="back"></g><g id="motion"></g></svg></div>
+<div class="player"><button class="primary" id="play">▶ 播放</button><button id="reset">↺ 重設</button><button id="step">+0.1 s</button><div class="timeline"><input id="time" type="range" min="0" max="1" step="any" value="0" aria-label="實驗時間"><output id="clock">0.00 s</output></div><select id="rate" aria-label="播放速度"><option value=".125">⅛ 倍速</option><option value=".25" selected>¼ 倍速</option><option value=".5">½ 倍速</option><option value="1">正常速度</option></select></div>
+<div id="stats"><div class="blue"><span id="lx"></span><strong id="x"></strong></div><div class="green"><span id="ly"></span><strong id="y"></strong></div><div class="orange"><span id="lz"></span><strong id="z"></strong></div></div>
+</section>
+<aside>
+<div id="intro"><div class="kicker">課前預測</div><h2>猴子能接到球嗎？</h2>
+<p>小球從平台邊緣水平飛出，猴子的手掌和球心原本同高。</p>
+<div class="pair"><button data-fall="1" aria-pressed="true">同時鬆手</button><button data-fall="0" aria-pressed="false">留在樹上</button></div>
+<fieldset><legend id="prompt">小球到達猴子身旁時，會在哪裏？</legend><div class="pair"><button data-guess="1">手掌上方</button><button data-guess="0">同一高度</button><button data-guess="-1">手掌下方</button></div></fieldset>
+<div class="callout" id="feedback" aria-live="polite"></div>
+<button id="go" class="next primary" hidden>換成兩顆球試試 →</button>
+<details><summary>實驗條件與原理</summary><p>經典「猴子與子彈」問題的水平接球版本。兩者相距 12 m，球的初速度為 12 m/s，初始高度約 8 m，取 g = 10 m/s²。</p><p>猴子鬆手後，手掌與小球的初始豎直速度都是零，豎直加速度都是 g。經過 1 s，兩者都下降 5 m，此時仍在空中。</p><p class="note">把球心和手掌視為質點。動畫在小球抵達手掌所在的豎直線時停止。</p></details></div>
+<div id="lab" hidden><div class="kicker" id="tag"></div><h2 id="question"></h2><p id="guide"></p>
+<label for="speed" class="spread blue">水平初速度 v₀ <output id="v0"></output></label><input id="speed" type="range" min="2" max="18" step="1" value="12">
+<label for="height" class="spread green">拋出高度 h <output id="h"></output></label><input id="height" style="accent-color:var(--teal)" type="range" min="4" max="20" step="1" value="10">
+<div class="spread"><label for="g">重力加速度 g</label><select id="g"><option value="10">10 m/s²</option><option value="9.8">9.8 m/s²</option><option value="1.62">1.62 m/s²</option></select></div>
+<div class="rule"></div>
+<label class="opt"><input type="checkbox" id="dots" checked>每 0.2 s 留下位置記號</label>
+<label class="opt" id="velopt"><input type="checkbox" id="vel" checked>速度向量</label>
+<label class="opt"><input type="checkbox" id="proj" checked><span id="projtext"></span></label>
+<div id="result" class="callout"></div>
+<details id="theory"><summary>公式與物理解釋</summary><div id="math"></div></details>
+<details id="records"><summary>位置記錄表</summary><table><thead><tr><th>t (s)</th><th>x (m)</th><th>y (m)</th></tr></thead><tbody id="data"></tbody></table><p class="note">每隔 0.2 s 記錄一次，末行顯示當前時刻。y 為向下的位移。</p></details></div>
+</aside></div>
+<footer>理想模型 · 忽略空氣阻力，重力加速度恆定。動畫預設以 ¼ 倍速播放，讀數顯示實驗時間。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+const B='#195bc6',G='#007b73',R='#c34421',D='#344f69',F=(v,k=2)=>Number(v).toFixed(k),txt=(id,v)=>$(id).textContent=v;
+let previous=null,mode=0,fall=true,guess=null,t=0,T=1,playing=false,frame=0,last=null,v,h,g,range,scale,ox,oy;
+const line=(x,y,u,w,c,width=2,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke="'+c+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>',
+label=(x,y,s,c=D,size=19,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="650">'+s+'</text>',
+circle=(x,y,r,c,edge='none',sw=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+sw+'"/>',
+box=(x,y,w,height,c,rx=12)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+height+'" rx="'+rx+'" fill="'+c+'"/>',
+arrow=(x,y,u,w,c,th=3)=>{const a=Math.atan2(w-y,u-x),l=Math.min(13,Math.hypot(w-y,u-x)*.46);if(l<1)return '';return line(x,y,u-l*.6*Math.cos(a),w-l*.6*Math.sin(a),c,th)+'<path transform="translate('+u+' '+w+') rotate('+a*180/Math.PI+')" d="M0 0L-'+l+' '+l*.46+'V-'+l*.46+'Z" fill="'+c+'"/>'};
+function trajectory(a){
+ const x=ox+v*a*scale,y=oy+.5*g*a*a*scale;
+ return '<path d="M'+ox+' '+oy+' Q'+(x+ox)/2+' '+oy+' '+x+' '+y+'" stroke="#ed622b" fill="none" stroke-width="4" stroke-linecap="round"/>';
+}
+function setText(id,s){if($(id).innerHTML!==s)$(id).innerHTML=s}
+function backdrop(){
+ const intro=mode===0;
+ v=intro?12:+$('speed').value;h=intro?348/43:+$('height').value;g=intro?10:+$('g').value;
+ T=intro?1:Math.sqrt(2*h/g);range=v*T;scale=intro?43:Math.min(650/(18*T),334/h);
+ ox=intro?150:98;oy=intro?114:90+(334-h*scale)*.37;
+ $('time').max=T;
+ txt('v0',v+' m/s');txt('h',h+' m');
+ txt('lx','水平位移 x');txt('ly',intro?'手掌下降距離':mode===1?'綠球下降距離':'豎直位移 y');txt('lz',intro?'小球下降距離':mode===1?'橙球下降距離':'合速度大小 v');
+ if(intro){
+ $('back').innerHTML='<use href="#forest"/>'+line(ox+10,oy,666,oy,'#396281',2,'8 7')+line(666,oy+9,666,462,'#346957',2,'6 7')+
+ box(294,58,228,38,'#ffffffdd')+label(408,84,'水平距離 12 m',D,22)+box(13,14,164,43,'#ffffffed')+label(95,43,'g = 10 m/s²',D,21);
+ return;
+ }
+ const floor=oy+h*scale,end=ox+range*scale;
+ let a=box(0,0,900,510,'white',0);
+ function tick(z){return [1,2,5,10,20,50,100].find(n=>n*scale>=z)||100}
+ for(let i=tick(63);i*scale<683;i+=tick(63)){
+ const xx=ox+i*scale;a+=line(xx,oy,xx,floor,'#e1eaf2',1.5)+label(xx,oy-15,i,D,18)}
+ for(let j=tick(41);j<=h;j+=tick(41)){
+ const yy=oy+j*scale;a+=line(ox,yy,845,yy,'#e1eaf2',1.5)+label(ox-23,yy+6,j,D,18,'end')}
+ a+=box(ox-18,floor,788,16,'#e2efe9',3)+line(ox-18,floor,868,floor,'#6a9c83',3)+label(865,floor+50,'地面','#477b64',17,'end');
+ a+=arrow(ox,oy,852,oy,'#869bb0',2)+arrow(ox,oy,ox,floor+42,'#869bb0',2)+label(850,oy-15,'x / m',B,20)+label(46,floor+36,'y / m',G,20)+label(74,oy-13,'O');
+ if(mode===1){
+ a+=circle(54,34,10,'url(#drop)')+label(75,41,'自由落體',G,22,'start')+circle(239,34,10,'url(#ball)')+label(260,41,'水平拋出',R,22,'start')+label(854,41,'向下為正方向',D,19,'end');
+ }else{
+ a+=label(33,39,'vₓ = '+F(v,1)+' m/s',B,22,'start')+label(861,39,'向下為正方向',D,19,'end');
+ }
+ if(previous&&previous.g===g&&previous.h===h&&previous.v!==v){
+ const xp=ox+previous.range*scale;
+ a+=line(xp,floor-12,xp,floor+13,'#75529e',3,'4 3')+circle(xp,floor,5,'#75529e')+label(xp,floor+40,'上次 '+F(previous.range)+' m','#67478e',18,xp<210?'start':'middle');
+ }
+ $('back').innerHTML=a;
+ $('math').innerHTML='<p>以拋出點為原點，向右、向下為正方向。</p><div class="math"><div class="blue">x = v₀t　　vₓ = v₀</div><div class="green">y = ½gt²　 vᵧ = gt</div><div class="orange">v = √(vₓ² + vᵧ²)</div></div>'+(mode===1?'<p>兩球的初始豎直速度都是零，都以 g 向下加速。令 y = h，便得到相同的落地時間。</p>':'<p>消去時間 t，可得 y = gx² / (2v₀²)，所以軌跡為拋物線。合速度沿軌跡的切線方向。</p>')+'<div class="math">落地時間 T = √(2h/g) ≈ '+F(T)+' s<br>水平射程 R = v₀T ≈ '+F(range)+' m</div>';
+}
+function story(x,y){
+ const palm=fall?y:oy,done=t>=T;
+ $('arm').setAttribute('d',fall&&t>0?'M65-10Q88-10 90-29':'M65-10Q84-24 79-57');
+ $('hand').setAttribute('cx',fall&&t>0?90:79);$('hand').setAttribute('cy',fall&&t>0?-29:-57);
+ let a=trajectory(t);
+ if(t===0)a+=arrow(ox+17,oy,ox+146,oy,B,5)+label(ox+82,oy-16,'12 m/s',B,22);
+ if(t>0&&x<637)a+=line(x,y,666,y,'#23716c',2.5,'7 7');
+ if(t>.18){
+ a+=line(ox+12,oy+4,ox+12,y,G,2.5,'5 4')+line(ox+4,y,ox+21,y,G,3);
+ if(y-oy>52)a+=box(ox+21,(oy+y)/2-19,110,38,'#ffffffeb')+label(ox+76,(oy+y)/2+7,F(.5*g*t*t)+' m',G,21);
+ }
+ a+='<use href="#monkey" transform="translate(666 '+palm+')"/>'+circle(x,y,12,'url(#ball)','#fff',2);
+ if(done)a+=box(332,370,236,48,'#ffffffef')+label(450,402,fall?'同高，接到了！':'小球低了 5 m',fall?G:R,24);
+ const correct=fall?0:-1;
+ let feedback=done?'<strong>'+(guess===null?'觀察結果':guess===correct?'猜對了！':'再看一次兩者的高度')+'</strong><br>'+(fall?'經過 1 s，小球與手掌都下降了 5 m。小球向右運動，並不影響它下落。':'手掌留在原來的高度，小球在 1 s 內下降了 5 m，從手掌下方通過。'):t===0?(guess===null?'先選一個答案，再按「播放」驗證。':'已記下你的預測。按「播放」觀察結果。'):'觀察小球和手掌離原來高度的距離。';
+ setText('feedback',feedback);$('go').hidden=!done;
+ return a;
+}
+function experiment(x,y){
+ const split=mode===2,proj=$('proj').checked,vy=g*t;
+ let a=trajectory(t);
+ if(split)a+=label(318,39,'vᵧ = '+F(vy,1)+' m/s',G,22,'start');
+ if(proj){
+ a+=line(ox,y,x,y,G,2.4,'6 6');
+ if(split)a+=line(x,oy,x,y,B,2.4,'6 6')+arrow(ox,oy,x,oy,B,4)+arrow(ox,oy,ox,y,G,4)+circle(x,oy,6,B)+circle(ox,y,6,G);
+ }
+ if($('dots').checked){
+ for(let i=0;i*.2<=t+1e-8;i++){
+ const xx=ox+v*i*.2*scale,yy=oy+g*(i*.2)**2*scale/2;
+ a+=circle(xx,yy,5,'#ffb085',R,1.5);
+ if(!split||proj)a+=circle(ox,yy,5,'#8bd3c7',G,1.5);
+ if(split&&proj)a+=circle(xx,oy,5,'#9cc8ff',B,1.5)
+ }}
+ if(!split){
+ a+=circle(ox,y,12,'url(#drop)','white',2);
+ if(t===0)a+=arrow(x+21,y,x+146,y,B,4)+label(x+86,y+35,v+' m/s',B,21);
+ }
+ if(split&&$('vel').checked){
+ const k=Math.min(8,110/v,67/(g*T)),u=x+v*k,w=y+vy*k;
+ a+=line(u,y,u,w,G,2,'5 4')+line(x,w,u,w,B,2,'5 4')+arrow(x,y,u,y,B,4)+arrow(x,y,x,w,G,4);
+ if(t>0)a+=arrow(x,y,u,w,R,3.5);
+ a+=label(u+13,y+(y-oy<36?20:-10),'vₓ',B,21);
+ if(w-y>17)a+=label(x-18,w-5,'vᵧ',G,21)+label(u+13,w+7,'v',R,22);
+ }
+ a+=circle(x,y,split?9:12,'url(#ball)','white',2);
+ if(!split&&t===0)a+=circle(x,y,15,'none',G,3);
+ const landed=t>=T;
+ if(landed)previous={v,g,h,range};
+
+ setText('result',landed?'<strong>'+(split?'小球落地':'兩球同時落地')+'</strong><br>用時 '+F(T)+' s，水平射程 '+F(range)+' m。'+(split?'':'試試只改水平初速度，再比較落地時間。'):split?'水平方向每 0.2 s 前進 <strong>'+F(v*.2,1)+' m</strong>。觀察豎直方向每段的間距。':'兩球從同一點同時出發。'+(t>0?'此刻兩球的高度差為 <strong>0 m</strong>。':'起點的綠色外圈代表自由落體的小球。'));
+ if($('records').open){
+ let s='';const tr=a=>'<tr><td>'+F(a)+'</td><td>'+F(v*a)+'</td><td>'+F(g*a*a/2)+'</td></tr>';
+ for(let i=0;i*.2<t-.005;i++)s+=tr(i*.2);
+ $('data').innerHTML=s+tr(t);
+ }
+ return a;
+}
+function draw(){
+ const X=v*t,Y=g*t*t/2,x=ox+X*scale,y=oy+Y*scale;
+ $('motion').innerHTML=mode?experiment(x,y):story(x,y);
+ txt('x',F(X)+' m');txt('y',F(mode||fall?Y:0)+' m');txt('z',mode===2?F(Math.hypot(v,g*t))+' m/s':F(Y)+' m');
+ $('time').value=t;txt('clock',F(t)+' s');txt('play',playing?'Ⅱ 暫停':t>=T?'↻ 重播':t>0?'▶ 繼續':'▶ 播放');
+}
+function stop(){playing=false;last=null;cancelAnimationFrame(frame)}
+function seek(a){stop();t=a>=T-1e-8?T:Math.max(0,a);draw()}
+function tick(now){if(!playing)return;if(last!==null)t=Math.min(T,t+(now-last)/1000*Number($('rate').value));last=now;if(t>=T)stop();else frame=requestAnimationFrame(tick);draw()}
+function play(){if(playing){stop();draw();return}if(t>=T)t=0;playing=true;last=null;frame=requestAnimationFrame(tick);draw()}
+function mark(key,value){all('[data-'+key+']').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset[key]===value)))}
+function clearGuess(){guess=null;mark('guess',null)}
+function change(m){
+ mode=m;mark('mode',m);clearGuess();$('stage').classList.toggle('lab',!!m);$('intro').hidden=!!m;$('lab').hidden=!m;$('velopt').hidden=m!==2;
+ $('theory').open=$('records').open=false;
+ txt('tag',m===1?'探究一 · 運動的獨立性':'探究二 · 運動的合成與分解');
+ txt('question',m===1?'哪一顆球先落地？':'平拋的軌跡為甚麼彎曲？');
+ txt('guide',m===1?'橙球水平拋出，綠球由靜止釋放。先讓兩球落地，再改變橙球的水平初速度，比較兩次落點。':'藍點和綠點分別是橙球在兩軸上的投影。拖動時間軸，觀察兩個分速度。');
+ txt('projtext',m===1?'顯示等高虛線':'顯示兩軸投影');
+ backdrop();seek(0);
+}
+all('[data-mode]').forEach(e=>e.onclick=()=>change(+e.dataset.mode));
+all('[data-fall]').forEach(e=>e.onclick=()=>{fall=!!+e.dataset.fall;mark('fall',+fall);clearGuess();seek(0)});
+all('[data-guess]').forEach(e=>e.onclick=()=>{guess=+e.dataset.guess;mark('guess',guess);seek(0)});
+$('play').onclick=play;$('reset').onclick=()=>{clearGuess();seek(0)};$('step').onclick=()=>seek(Math.round((t+.1)*1e10)/1e10);
+$('time').oninput=e=>seek(+e.target.value);
+$('time').onkeydown=e=>{if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();seek(t+(['ArrowRight','ArrowUp'].includes(e.key)?.01:-.01))}};
+for(const id of ['speed','height','g'])$(id).oninput=()=>{backdrop();seek(0)};
+for(const id of ['dots','vel','proj'])$(id).onchange=draw;
+$('records').ontoggle=draw;
+$('go').onclick=()=>{change(1);window.scrollTo(0,0)};
+function expand(on){document.body.classList.toggle('expanded',on);txt('full',on?'退出投影':'⛶ 全屏投影')}
+$('full').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}if(document.body.classList.contains('expanded')){expand(false);return}try{await document.documentElement.requestFullscreen()}catch{expand(true);window.scrollTo(0,0)}};
+document.addEventListener('fullscreenchange',()=>expand(!!document.fullscreenElement));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();draw()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();play()}});
+change(0);
+</script></body></html>
