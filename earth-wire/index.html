@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>地線有甚麼作用？｜物理實驗室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e47;--blue:#145dce;--accent:var(--blue);--pale:#eaf3ff}
+body{margin:0;color:var(--ink);background:#f4f7fb;font:17px/1.55 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+body[data-mode="1"]{--accent:#bb382b;--pale:#fff0eb}
+body[data-mode="2"]{--accent:#007859;--pale:#e4f7f0}
+main{width:min(1150px,95%);margin:auto;padding:16px 0}
+header,nav,.tools,.answer,.actions,summary,h1{display:flex;align-items:center}
+header,.answer{justify-content:space-between;gap:15px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.4vw,31px);gap:10px;letter-spacing:1px}
+.icon{display:inline-grid;place-items:center;background:#087965;color:white;border-radius:13px;width:42px;height:42px;font:700 33px/1 sans-serif}
+button{color:inherit;border:0;background:#fff;cursor:pointer;min-height:44px;font:inherit;font-weight:650;border-radius:12px;padding:8px 17px;touch-action:manipulation}
+button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible{outline:3px solid #6f9aff;outline-offset:3px}
+.tools{gap:8px}.tools button{border:1px solid #dae3ef;font-size:15px;padding:7px 13px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+nav button{background:#e5ecf5;color:#465c77;min-height:53px;font-size:clamp(16px,1.55vw,20px)}
+nav span{display:inline-grid;place-items:center;border-radius:50%;width:26px;height:26px;margin-right:10px;background:#ffffffa8;font-size:15px}
+nav [aria-pressed=true],.primary{color:white;background:var(--accent)}
+nav [aria-pressed=true] span{background:#ffffff33}
+article{background:white;border:1px solid #dae4ed;border-radius:22px;overflow:hidden;box-shadow:0 6px 26px #1c3e6208}
+.stage{background:linear-gradient(#f7fcff 0%,#e6f4fb 82.67%,#dcebf6 82.67%);overflow:hidden}
+#scene{display:block;width:100%;height:auto;max-height:clamp(310px,calc(100dvh - 337px),550px);font-size:22px;font-weight:700}
+.answer{padding:18px 24px;min-height:124px;gap:24px}
+h2{font-size:clamp(20px,1.8vw,25px);color:var(--accent);line-height:1.35;margin-bottom:5px}
+.actions{gap:10px;flex-shrink:0}.actions button{min-height:48px}.secondary{background:#edf2f8}
+.small{font-size:15px;color:#516780}.foot{padding:12px 4px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+details{flex-shrink:0;max-width:60%}summary{cursor:pointer;font-weight:650;color:#284f79;justify-content:end;gap:6px}summary:before{content:'＋'}details[open] summary:before{content:'−'}details p{margin:10px 0}a{color:var(--blue)}
+[hidden],.conditional{display:none!important}
+[data-mode="0"] .normal,body:not([data-mode="0"]) .fault,[data-mode="1"] .missing,body:not([data-mode="1"]) .earth,.shock .touch,.trip .off,body:not(.trip) .on,body[data-mode="2"]:not(.trip) .leak{display:inline!important}
+.wire,.flow,.hot{fill:none;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.flow{stroke:#fff;stroke-dasharray:3 23;stroke-width:5;animation:travel .9s linear infinite}
+.hot{stroke:#ed402d;stroke-width:10}
+@keyframes travel{to{stroke-dashoffset:-52}}
+@keyframes wash{0%{transform:rotate(-30deg)}100%{transform:rotate(245deg)}}
+#drum{transform-origin:611px 258px}
+[data-mode="0"] #drum{animation:wash 3.5s ease-in-out infinite alternate}
+.pause *{animation-play-state:paused!important}
+.shock #smile,.shock #armDown,.trip .liveFault{display:none}
+.trip #faultWire,.trip #loadN{stroke:#98a8b8}
+.trip #frame{stroke:#087d65}
+[data-mode="1"] #frame{stroke:#df3c30}
+#call{fill:var(--accent)}
+body.wide main{width:98%;max-width:none}body.wide #scene{max-height:calc(100dvh - 290px)}
+@media(hover:hover){button:hover{filter:brightness(.96)}}
+@media(max-width:850px){.answer{padding:15px 18px;gap:12px;flex-wrap:wrap;min-height:0}.actions{width:100%}.actions button{flex:1}.foot{flex-wrap:wrap;gap:8px}details{max-width:100%}summary{justify-content:start}#scene{max-height:none}nav span{margin-right:5px}nav button{padding:5px}nav{gap:5px}}
+@media(max-width:600px){main{padding:10px 0}body{font-size:16px}h1{font-size:20px;gap:5px;letter-spacing:0}.icon{width:32px;height:32px;font-size:25px;border-radius:10px}.tools{gap:5px}.tools button{font-size:14px;padding:5px 9px;min-height:39px}nav{margin:10px 0}nav span,.long{display:none}nav button{font-size:15px;min-height:46px;border-radius:10px}article{border-radius:16px}.actions button{padding:7px 8px}#scene{font-size:25px}.small{font-size:14px}.answer{padding:14px}.mobileKey{display:flex!important;justify-content:space-around;margin:8px 0 0;font-weight:700;font-size:14px}#scene .subLabel{display:none}header{gap:3px}}
+@media(max-width:360px){h1{font-size:18px}.icon{display:none}nav button{font-size:14px}.tools button{padding:4px 6px}}
+@media(orientation:landscape) and (max-height:540px){main{padding:5px 0}header{display:none}nav{margin:0 0 6px}nav button{min-height:38px;font-size:15px;padding:4px}#scene,body.wide #scene{max-height:57vh}.answer{padding:9px 16px;font-size:14px;min-height:0;flex-wrap:nowrap}h2{font-size:18px}.actions{width:auto}.actions button{font-size:14px;padding:6px 9px}.foot{padding:6px 0}}
+</style></head>
+<body data-mode="0"><main>
+<header><h1><span class="icon"><svg width="26" height="27" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2V15M3 15H27M7 21H23M11 27H19" stroke="white" fill="none" stroke-width="2.8" stroke-linecap="round"/></svg></span>地線有甚麼作用？</h1>
+<div class="tools"><button id="pause">暫停</button><button id="full">⛶ 全屏<span class="long">投影</span></button></div></header>
+<nav aria-label="選擇實驗情境">
+<button data-step="0" aria-pressed="true"><span>1</span>正常運作</button>
+<button data-step="1" aria-pressed="false"><span>2</span>漏電・無地線</button>
+<button data-step="2" aria-pressed="false"><span>3</span>漏電・有地線</button></nav>
+<article>
+<div class="stage">
+<svg id="scene" viewBox="0 0 1040 450" role="img" aria-labelledby="desc">
+<title id="desc">洗衣機電路的電流路徑</title>
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#e2f2fa"/></linearGradient>
+<linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#e2edf6"/><stop offset="1" stop-color="#bfcedf"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#163858"/><stop offset="1" stop-color="#368cb7"/></linearGradient>
+<linearGradient id="shirt" x2="1" y2=".6"><stop stop-color="#ffd463"/><stop offset="1" stop-color="#ffad2e"/></linearGradient>
+<clipPath id="window"><circle cx="611" cy="258" r="63"/></clipPath>
+<path id="working" d="M137 167H490V186M490 228V248H137"/>
+<path id="broken" d="M137 167H381L435 128"/>
+<path id="toEarth" d="M435 128V329H137"/>
+<path id="toBody" d="M435 128V84Q435 76 446 76H703Q715 76 715 89V177H756L797 193L842 164L867 220L878 270L851 322L849 375L829 395"/>
+</defs>
+<path d="M0 0H1040V450H0" fill="url(#wall)"/>
+<g fill="none" stroke="#d7e8f4" stroke-width="2" opacity=".8"><path d="M0 92H1040M0 197H1040M0 302H1040M190 0V380M390 0V380M590 0V380M790 0V380M990 0V380"/></g>
+<path d="M0 372H1040V450H0" fill="#dcebf6"/><path d="M0 372H1040" stroke="#c8ddeb" stroke-width="5"/>
+<ellipse cx="573" cy="397" rx="179" ry="15" fill="#b8d2e6" opacity=".72"/>
+<ellipse cx="877" cy="400" rx="103" ry="11" fill="#b8d2e6" opacity=".72"/>
+<!-- Supply and protective switch -->
+<g fill="#203f5b">
+<rect x="25" y="106" width="112" height="255" rx="17" fill="#bed2e4"/>
+<rect x="22" y="101" width="112" height="254" rx="17" fill="#fff" stroke="#a9c1d7" stroke-width="3"/>
+<text x="78" y="75" text-anchor="middle" fill="#304e6c">電源</text>
+<g text-anchor="middle"><text x="76" y="175" fill="#924721">火線 L</text><text x="76" y="256" fill="#185ebe">中線 N</text><text x="76" y="337" fill="#007053">地線 E</text></g>
+<path d="M38 207H119M38 288H119" stroke="#deebf4" stroke-width="2"/>
+</g>
+<g class="wire">
+<path d="M137 167H224" stroke="#a65427"/>
+<path d="M284 167H381" stroke="#a65427" class="on conditional"/>
+<path d="M284 167H381" stroke="#98a8b8" class="off conditional"/>
+<path d="M137 248H435" stroke="#1973cf"/>
+<g class="earth conditional"><path d="M137 329H435" stroke="#0a9566" stroke-width="12"/><path d="M137 329H435" stroke="#ffe461" stroke-dasharray="14 12" stroke-width="5"/></g>
+<g class="missing conditional"><path d="M139 329H435" stroke="#aabacc" stroke-width="4" stroke-dasharray="5 11"/><circle cx="254" cy="329" r="19" fill="#fff1ee" stroke="#e45141" stroke-width="3"/><path d="M246 321L262 337M246 337L262 321" stroke="#ce392a" stroke-width="5"/></g>
+</g>
+<g fill="#fff" stroke-width="5"><circle cx="137" cy="167" r="8" stroke="#a65427"/><circle cx="137" cy="248" r="8" stroke="#1973cf"/><circle cx="137" cy="329" r="8" stroke="#178a65"/></g>
+<rect x="194" y="128" width="120" height="66" rx="12" fill="#fff" stroke="#b3c9dc" stroke-width="3"/>
+<g stroke="#a65427" stroke-width="8" stroke-linecap="round"><path d="M194 167H224M284 167H314"/><path d="M224 167H284" class="conditional on"/><path d="M224 167L278 139" class="conditional off" stroke="#30455b"/></g>
+<g fill="white" stroke="#67381e" stroke-width="4"><circle cx="224" cy="167" r="6"/><circle cx="284" cy="167" r="6"/></g>
+<text x="254" y="112" text-anchor="middle" fill="#274561" id="switchLabel">斷路器</text>
+<text x="257" y="306" text-anchor="middle" font-size="21" fill="#047655" id="earthLabel">連接金屬外殼</text>
+<!-- Washing machine -->
+<path d="M457 377V394H495V377M654 377V394H692V377" stroke="#4b637d" stroke-width="8" stroke-linejoin="round"/>
+<rect x="435" y="76" width="280" height="305" rx="13" fill="url(#metal)" stroke="#7894b0" stroke-width="6" id="frame"/>
+<path d="M442 143H709M445 354H705" stroke="#a8bdcf" stroke-width="3"/>
+<path d="M457 95H527V123H457Z" fill="#d1dfe9" stroke="#a7bbce" stroke-width="2"/><path d="M476 102H509" stroke="#8098ae" stroke-width="5" stroke-linecap="round"/>
+<circle cx="572" cy="109" r="19" stroke="#97afc4" fill="white" stroke-width="4"/><path d="M572 96V105" stroke="#537392" stroke-width="4" stroke-linecap="round"/>
+<rect x="613" y="91" width="81" height="34" rx="6" fill="#243f58"/>
+<g class="conditional normal"><circle cx="627" cy="108" r="4" fill="#55efc0"/><text x="639" y="115" fill="#8ef8ed" font-size="18">0:28</text></g>
+<circle cx="611" cy="258" r="82" fill="#f9fcff" stroke="#92abc2" stroke-width="4"/>
+<circle cx="611" cy="258" r="69" fill="url(#glass)" stroke="#36536e" stroke-width="12"/>
+<g clip-path="url(#window)">
+<path d="M538 265Q572 249 608 267T683 260V331H538" fill="#409ddb"/>
+<g id="drum"><path d="M554 276Q565 233 611 264T672 245L677 319L557 325Z" fill="#69d0d5"/>
+<path d="M570 273Q595 247 616 287T655 282L643 338H574Z" fill="#ffffff" opacity=".85"/>
+<path d="M591 225Q632 194 650 248L620 256Z" fill="#66b3ff"/>
+<g fill="#fff" opacity=".72"><circle cx="580" cy="228" r="7"/><circle cx="591" cy="213" r="4"/><circle cx="653" cy="265" r="6"/><circle cx="630" cy="281" r="4"/><circle cx="576" cy="290" r="8"/></g></g>
+<path d="M545 283L631 190M558 298L642 204" stroke="white" stroke-width="9" opacity=".18"/></g>
+<g fill="#304f6c" text-anchor="middle"><text x="579" y="41">金屬外殼</text><path d="M579 52V75" stroke="#7793ad" stroke-width="3"/><text x="576" y="434">洗衣機</text></g>
+<rect x="445" y="154" width="75" height="120" rx="14" fill="#fff" opacity=".83"/>
+<path d="M416 248H454" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+<path d="M405 248H435" stroke="#1973cf" stroke-width="9"/>
+<path class="conditional normal" d="M416 167H454" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+<g class="wire"><path id="loadN" d="M435 248H490V228" stroke="#1973cf"/>
+<path class="conditional normal" d="M381 167H490V186" stroke="#a65427"/>
+<g class="conditional fault"><path d="M453 167H490V186" stroke="#aab8ca"/><path id="faultWire" d="M381 167L435 128" stroke="#a65427"/></g></g>
+<circle cx="490" cy="207" r="21" fill="white" stroke="#476784" stroke-width="3"/>
+<text x="490" y="215" fill="#284c6e" text-anchor="middle">M</text>
+<text x="485" y="299" fill="#284c6e" text-anchor="middle" font-size="19">摩打</text>
+<circle cx="435" cy="329" r="10" fill="#f1faf9" stroke="#476678" stroke-width="4"/><path d="M429 329H441" stroke="#476678" stroke-width="3"/>
+<!-- Person -->
+<g>
+<path d="M853 251L878 268L851 322L849 378M891 251L916 311L934 378" stroke="#294467" stroke-width="33" stroke-linejoin="round" fill="none"/>
+<path d="M832 368H866L865 397H813Q803 393 812 384Z M917 373L948 364L959 388Q966 398 954 398H906Q897 392 906 385Z" fill="#213752"/>
+<path d="M811 396H865M904 396H956" stroke="#fff" stroke-width="5"/>
+<path d="M907 159Q945 195 921 257" fill="none" stroke="#f4ad76" stroke-width="21" stroke-linecap="round"/>
+<path d="M909 139L934 167L928 203L900 196Z" fill="#ed9822"/>
+<path d="M871 102V141" stroke="#efa76f" stroke-width="27"/>
+<path d="M839 139Q855 125 868 127Q880 138 890 127Q916 129 918 164L911 258Q869 270 830 257Z" fill="url(#shirt)"/>
+<g id="armDown" fill="none" stroke-linecap="round"><path d="M844 160L813 212L801 249" stroke="#f7b981" stroke-width="21"/><path d="M848 156L827 189" stroke="#ffc042" stroke-width="33"/><path d="M801 248L799 257" stroke="#f7b981" stroke-width="24"/></g>
+<g class="conditional touch" stroke-linecap="round" fill="none"><path d="M847 161L797 193L739 177H724" stroke="#f7ba81" stroke-width="22" stroke-linejoin="round"/><path d="M849 160L822 177" stroke="#ffc042" stroke-width="35"/><path d="M742 178L730 166" stroke="#f7ba81" stroke-width="10"/></g>
+<path d="M833 62Q843 30 878 41Q909 52 894 92L878 111Q845 132 832 101L831 93L822 90L831 76Z" fill="#ffca95"/>
+<path d="M830 65Q811 42 846 33Q877 11 904 39T892 104L882 100L878 80Q864 81 860 61Q848 68 830 65" fill="#303f58"/>
+<circle cx="879" cy="85" r="9" fill="#ffc48e"/><ellipse cx="841" cy="79" rx="3.6" ry="5" fill="#293d53"/>
+<ellipse class="conditional touch" cx="844" cy="101" rx="5" ry="6" fill="#762f24"/><path id="smile" d="M839 100Q845 104 851 98" fill="none" stroke="#a1523a" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g class="conditional normal"><use href="#working" class="flow"/></g>
+<g class="conditional fault">
+<g class="liveFault">
+<circle cx="435" cy="128" r="10" fill="#e43926" stroke="#fff" stroke-width="3"/>
+<path d="M411 126L395 118M415 112L407 97M427 109L424 93" stroke="#e84f1e" stroke-width="5" stroke-linecap="round"/>
+</g></g>
+<g class="conditional touch">
+<use href="#broken" class="hot"/><use href="#toBody" class="hot"/>
+<use href="#broken" class="flow"/><use href="#toBody" class="flow"/>
+<path d="M814 408H844M819 416H839M824 424H834" stroke="#be3126" stroke-width="4"/>
+<path d="M755 108L730 145H748L742 165L774 129H756L768 108Z" fill="#ffca34" stroke="#bd581d" stroke-width="3"/>
+<text x="933" y="315" fill="#b3221a" stroke="#f2faff" stroke-width="7" paint-order="stroke">觸電</text></g>
+<g class="conditional leak"><use href="#broken" class="hot"/><path d="M435 231V265" stroke="#fff" stroke-width="19"/><use href="#toEarth" class="wire" stroke="#00955f" style="stroke-width:11"/><use href="#broken" class="flow"/><use href="#toEarth" class="flow"/></g>
+<g><rect x="177" y="20" width="248" height="55" rx="15" id="call"/>
+<text id="badge" x="301" y="56" fill="white" text-anchor="middle" font-size="25">地線無電流</text></g>
+</svg></div>
+<div class="mobileKey" style="display:none"><span style="color:#98451f">L 火線</span><span style="color:#175fb8">N 中線</span><span style="color:#007754">E 地線</span></div>
+<div class="answer">
+<div aria-live="polite"><h2 id="title"></h2><p id="detail"></p></div>
+<div class="actions"><button id="again" class="secondary" hidden>↺ 重播</button><button class="primary" id="next"></button></div>
+</div></article>
+<div class="foot small"><span>僅供模擬。切勿觸碰疑似漏電的電器或自行拆除地線。</span>
+<details><summary>電流圖示與教學說明</summary>
+<p>白點表示有電流的路徑，方向只示意交流電的其中一個瞬間。為方便觀察，故障過程已慢放。圖中省略電源內部及接地回路的其餘部分。</p>
+<p>這裏假設火線從摩打鬆脫後碰到金屬外殼，地線接妥時故障回路阻抗夠低，足以令過電流斷路器迅速跳掣。無地線的例子假設沒有其他有效漏電保護，人體電流可能不足以令過電流斷路器跳掣。</p>
+<p>地線可降低觸電風險，不能保證故障時觸摸外殼就安全。實際保護效果亦取決於接地系統及保護裝置。</p>
+<a href="https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/earthing-and-bonding/" target="_blank" rel="noopener">延伸閱讀 · Electrical Safety First</a>
+</details></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),body=document.body,tabs=[...document.querySelectorAll('[data-step]')];
+let state=0,paused=false,timer,remaining,started;
+const scenes=[
+ [0,'地線無電流','正常運作時，電流經過哪兩條線？','白點沿火線、摩打和中線移動。地線雖然接在金屬外殼上，正常時沒有工作電流流過。','看無地線的情況 →',1],
+ [1,'外殼帶電','火線鬆脫，碰到金屬外殼','洗衣機已停止轉動，外殼卻仍然帶電。此時沒有人接觸外殼，斷路器也沒有跳掣。','模擬觸碰外殼',2],
+ [1,'人體有電流','人碰到帶電外殼，可能觸電','人體與大地形成回路的一部分。電流經手、身體和腳流向地面，即使斷路器沒有跳掣，也足以造成傷害。','比較有地線 →',3],
+ [2,'故障電流經地線','地線讓故障電流經低阻抗路徑回流','火線碰到金屬外殼，較大的故障電流經地線流回電源。留意斷路器的變化。','顯示斷電結果',4],
+ [2,'電源已切斷','故障電流令斷路器跳掣','電流毋須經過人體，斷路器便能切斷供電，降低觸電風險。地線仍然連着外殼，仍須由專業人員檢修。','回到正常運作',0]
+];
+function schedule(){started=performance.now();timer=setTimeout(()=>show(4),remaining)}
+function pause(on){
+ paused=on;body.classList.toggle('pause',on);$('pause').textContent=on?'繼續':'暫停';
+ if(state===3){if(on){clearTimeout(timer);remaining=Math.max(0,remaining-performance.now()+started)}else schedule()}
+}
+function show(index){
+ clearTimeout(timer);state=index;
+ const [mode,badge,title,detail,action]=scenes[index];
+ body.dataset.mode=mode;body.classList.toggle('shock',state===2);body.classList.toggle('trip',state===4);
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+ $('badge').textContent=badge;$('title').textContent=title;$('detail').textContent=detail;$('desc').textContent=title+'。'+detail;
+ $('next').textContent=action;$('again').hidden=state!==2&&state!==4;
+ $('earthLabel').textContent=mode===1?'沒有接地線':'連接金屬外殼';$('earthLabel').setAttribute('fill',mode===1?'#bd352b':'#047655');
+ $('switchLabel').textContent=state===4?'斷路器已跳掣':'斷路器';
+ $('pause').disabled=state===1||state===4;$('pause').style.opacity=$('pause').disabled?'.42':'1';
+ remaining=4300;pause(false)
+}
+tabs.forEach((b,i)=>b.onclick=()=>show([0,1,3][i]));
+$('next').onclick=()=>show(scenes[state][5]);$('again').onclick=()=>show(state===4?3:1);
+$('pause').onclick=()=>pause(!paused);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state===3&&!paused)pause(true)});
+function full(v){body.classList.toggle('wide',v);$('full').textContent=v?'退出全屏':'⛶ 全屏'}
+$('full').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}if(body.classList.contains('wide')){full(false);return}try{await document.documentElement.requestFullscreen()}catch{full(true);scrollTo(0,0)}};
+document.addEventListener('fullscreenchange',()=>full(!!document.fullscreenElement));
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===body&&!$('pause').disabled){e.preventDefault();pause(!paused)}});
+show(0);
+</script>
+</body></html>
